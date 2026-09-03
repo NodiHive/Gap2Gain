@@ -125,6 +125,16 @@
   .quote blockquote p:last-child{ margin-bottom:0; }
   .quote figcaption{ margin-top:16px; padding-left:25px; color:var(--ink-soft); font-size:16px; }
 
+  .quote-row{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:36px; margin-bottom:34px; }
+  .quote-small{ margin:0; }
+  .quote-small blockquote{ margin:0; padding:0; }
+  .quote-small blockquote p{ font-size:18px; line-height:1.55; margin-bottom:12px; }
+  .quote-small figcaption{ color:var(--ink-soft); font-size:16px; }
+  .quote-kicker{ margin:0; padding-top:26px; border-top:1px solid var(--rule); max-width:var(--measure); }
+  .quote-kicker blockquote{ margin:0; padding:0; }
+  .quote-kicker blockquote p{ font-size:clamp(20px,3vw,26px); color:var(--pine); margin-bottom:8px; }
+  .quote-kicker figcaption{ color:var(--ink-soft); font-size:16px; }
+
   /* ---------- placeholders for content still to come ---------- */
   .pending{
     border:2px dashed var(--rule); border-radius:2px; padding:26px;
@@ -149,6 +159,7 @@
     section{ padding:42px 0; }
     .services > div{ grid-template-columns:1fr; gap:6px; }
     .who{ grid-template-columns:1fr; gap:28px; }
+    .quote-row{ grid-template-columns:1fr; gap:30px; }
   }
 
   @media (prefers-reduced-motion: reduce){
@@ -261,9 +272,20 @@
         </blockquote>
         <figcaption>Nikki G., parent of a Gap2Gain student</figcaption>
       </figure>
-      <div class="pending">
-        <p><strong>Two more to come.</strong> The set is strongest with one from a DVRS counselor and one that names an outcome &mdash; a student who completed a placement, started a job, or enrolled in college.</p>
+      <div class="quote-row">
+        <figure class="quote-small">
+          <blockquote><p>&ldquo;You&rsquo;ve taken him through every step of the way, and now to see this internship opportunity at a design studio is perfect for him. We can&rsquo;t thank you enough.&rdquo;</p></blockquote>
+          <figcaption>Laura B., parent of a Gap2Gain student</figcaption>
+        </figure>
+        <figure class="quote-small">
+          <blockquote><p>&ldquo;We&rsquo;ve been through several vendors over the last couple of years, and this is truly the first time when I can tell &mdash; and he can tell! &mdash; that this time is different. That we&rsquo;re finally on track.&rdquo;</p></blockquote>
+          <figcaption>Yosenia Z., parent of a Gap2Gain student</figcaption>
+        </figure>
       </div>
+      <figure class="quote-kicker">
+        <blockquote><p>&ldquo;Keep it up. I love what you guys do!&rdquo;</p></blockquote>
+        <figcaption>Jennifer S., DVRS Pre-ETS counselor</figcaption>
+      </figure>
     </div>
   </section>
 
