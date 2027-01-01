@@ -2,360 +2,188 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Gap2Gain — Pre-Employment Transition Services in New Jersey</title>
-<meta name="description" content="Gap2Gain provides all five required Pre-Employment Transition Services to neurodivergent students across New Jersey, approved and funded by DVRS at no cost to students, families, or schools.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gap2Gain: strengths-based work and career services for New Jersey students</title>
+<meta name="description" content="Gap2Gain helps neurodivergent students in New Jersey find work that fits them, and supports the employers who bring them in. Funded by DVRS at no cost to students, families or schools.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --paper:      #FAF8F4;
-    --paper-warm: #F2EEE6;
-    --ink:        #1C2321;
-    --ink-soft:   #4A5551;
-    --pine:       #0F4C3A;
-    --pine-deep:  #0A3629;
-    --marigold:   #C98416;
-    --rule:       #DCD6CA;
-    --measure:    64ch;
-  }
-
-  *{ box-sizing:border-box; }
-  html{ -webkit-text-size-adjust:100%; }
-  body{
-    margin:0; background:var(--paper); color:var(--ink);
-    font-family:'Atkinson Hyperlegible', system-ui, sans-serif;
-    font-size:18px; line-height:1.62; letter-spacing:0.005em;
-    overflow-x:hidden;
-  }
-
-  .wrap{ width:100%; max-width:1080px; margin:0 auto; padding:0 28px; }
-  .col{ max-width:var(--measure); }
-
-  a{ color:var(--pine); text-underline-offset:3px; text-decoration-thickness:1px; }
-  a:hover{ color:var(--pine-deep); }
-  a:focus-visible, button:focus-visible{ outline:3px solid var(--marigold); outline-offset:3px; }
-
-  h1,h2,h3{ line-height:1.18; margin:0; font-weight:700; letter-spacing:-0.012em; }
-  h1{ font-size:clamp(30px,5.2vw,50px); }
-  h2{ font-size:clamp(23px,3.4vw,31px); }
-  h3{ font-size:19px; letter-spacing:0; }
-  p{ margin:0 0 1.05em; }
-
-  /* ---------- masthead ---------- */
-  header.site{ border-bottom:1px solid var(--rule); background:var(--paper); }
-  .site-inner{ display:flex; align-items:baseline; justify-content:space-between; gap:20px; padding:20px 0; flex-wrap:wrap; }
-  .brand{ font-size:23px; font-weight:700; letter-spacing:-0.02em; color:var(--pine); text-decoration:none; }
-  .brand span{ color:var(--marigold); }
-  .brand-note{ font-size:15px; color:var(--ink-soft); }
-
-  /* ---------- hero ---------- */
-  .hero{ padding:64px 0 56px; border-bottom:1px solid var(--rule); }
-  .hero h1{ max-width:19ch; margin-bottom:22px; }
-  .hero .lede{ font-size:clamp(18px,2.2vw,21px); color:var(--ink-soft); max-width:56ch; margin-bottom:30px; }
-  /* The three things a counselor needs before they read anything else.
-     Stated flatly — this audience reads emphasis as marketing. */
-  .credentials{ list-style:none; margin:0; padding:0; max-width:var(--measure); }
-  .credentials li{
-    padding:15px 0 15px 30px; border-top:1px solid var(--rule); position:relative;
-  }
-  .credentials li:first-child{ border-top:2px solid var(--pine); }
-  .credentials li::before{
-    content:""; position:absolute; left:0; top:25px;
-    width:14px; height:2px; background:var(--marigold);
-  }
-  .credentials strong{ display:block; font-size:18px; line-height:1.4; }
-  .credentials span{ display:block; color:var(--ink-soft); font-size:16px; margin-top:2px; }
-
-  /* ---------- generic section ---------- */
-  section{ padding:56px 0; border-bottom:1px solid var(--rule); }
-  section > .wrap > h2{ margin-bottom:14px; }
-  .section-intro{ color:var(--ink-soft); max-width:var(--measure); margin-bottom:34px; }
-
-  /* ---------- the five services ---------- */
-  .services{ margin:0; }
-  .services > div{
-    padding:24px 0; border-top:1px solid var(--rule);
-    display:grid; grid-template-columns:minmax(0,15rem) minmax(0,1fr); gap:8px 40px; align-items:start;
-  }
-  .services > div:first-child{ border-top:0; }
-  .services dt{ font-weight:700; font-size:19px; color:var(--pine); }
-  .services dd{ margin:0; color:var(--ink-soft); max-width:58ch; }
-
-  /* ---------- grant: the one loud thing on the page ---------- */
-  .grant{ background:var(--pine); color:var(--paper); border-bottom:0; }
-  .grant h2{ color:var(--paper); max-width:20ch; }
-  .grant .section-intro{ color:rgba(250,248,244,0.82); }
-  .grant .hours{
-    font-size:clamp(52px,10vw,96px); font-weight:700; line-height:0.92;
-    color:var(--marigold); letter-spacing:-0.03em; margin:0 0 6px;
-  }
-  .grant .hours-label{ font-size:19px; color:var(--paper); margin:0 0 30px; max-width:34ch; }
-  .grant ul{ margin:0; padding:0; list-style:none; max-width:var(--measure); }
-  .grant li{ padding:12px 0 12px 26px; position:relative; color:rgba(250,248,244,0.9); border-top:1px solid rgba(250,248,244,0.16); }
-  .grant li:first-child{ border-top:0; }
-  .grant li::before{ content:""; position:absolute; left:0; top:22px; width:11px; height:2px; background:var(--marigold); }
-
-  /* ---------- referral: a real sequence, so numbered ---------- */
-  .steps{ counter-reset:step; margin:0; padding:0; list-style:none; }
-  .steps li{
-    counter-increment:step; position:relative; padding:0 0 26px 58px; margin:0;
-  }
-  .steps li::before{
-    content:counter(step); position:absolute; left:0; top:-2px;
-    width:36px; height:36px; border-radius:50%; background:var(--paper-warm);
-    color:var(--pine); font-weight:700; font-size:17px;
-    display:flex; align-items:center; justify-content:center;
-  }
-  .steps li:not(:last-child)::after{
-    content:""; position:absolute; left:17px; top:38px; bottom:6px; width:2px; background:var(--rule);
-  }
-  .steps h3{ margin-bottom:4px; }
-  .steps p{ color:var(--ink-soft); max-width:56ch; margin-bottom:0; }
-
-  /* ---------- who we are ---------- */
-  .who{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,20rem); gap:44px; align-items:start; }
-  .who p{ color:var(--ink-soft); }
-  .who p:first-child{ color:var(--ink); }
-  .who-aside{ background:var(--paper-warm); border-radius:2px; overflow:hidden; }
-  .who-portrait{
-    display:block; width:100%; height:auto; aspect-ratio:4/5;
-    object-fit:cover; object-position:50% 22%;
-  }
-  .who-aside-text{ padding:22px 24px 24px; }
-  .who-aside h3{ margin-bottom:10px; }
-  .who-aside p{ font-size:16px; margin-bottom:0; }
-
-
-  /* ---------- testimonial ---------- */
-  .quote{ margin:0 0 30px; max-width:var(--measure); }
-  .quote-setup{ color:var(--ink-soft); font-size:17px; margin-bottom:16px; }
-  .quote blockquote{
-    margin:0; padding:0 0 0 22px; border-left:3px solid var(--marigold);
-  }
-  .quote blockquote p{ font-size:clamp(19px,2.5vw,22px); line-height:1.5; color:var(--ink); }
-  .quote blockquote p:last-child{ margin-bottom:0; }
-  .quote figcaption{ margin-top:16px; padding-left:25px; color:var(--ink-soft); font-size:16px; }
-
-  .quote-row{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:36px; margin-bottom:34px; }
-  .quote-small{ margin:0; }
-  .quote-small blockquote{ margin:0; padding:0; }
-  .quote-small blockquote p{ font-size:18px; line-height:1.55; margin-bottom:12px; }
-  .quote-small figcaption{ color:var(--ink-soft); font-size:16px; }
-  .quote-kicker{ margin:0; padding-top:26px; border-top:1px solid var(--rule); max-width:var(--measure); }
-  .quote-kicker blockquote{ margin:0; padding:0; }
-  .quote-kicker blockquote p{ font-size:clamp(20px,3vw,26px); color:var(--pine); margin-bottom:8px; }
-  .quote-kicker figcaption{ color:var(--ink-soft); font-size:16px; }
-
-  /* ---------- placeholders for content still to come ---------- */
-  .pending{
-    border:2px dashed var(--rule); border-radius:2px; padding:26px;
-    color:var(--ink-soft); max-width:var(--measure);
-  }
-  .pending strong{ color:var(--ink); }
-  .pending p{ margin-bottom:0; }
-
-  /* ---------- contact ---------- */
-  .contact-card{ background:var(--paper-warm); padding:30px; border-radius:2px; max-width:var(--measure); }
-  .contact-card .email{ font-size:clamp(20px,3vw,27px); font-weight:700; word-break:break-word; margin-bottom:14px; }
-  .contact-card p{ color:var(--ink-soft); }
-
-  footer.site{ padding:34px 0 46px; font-size:16px; color:var(--ink-soft); }
-  footer.site p{ margin-bottom:6px; max-width:var(--measure); }
-
-  @media (max-width:720px){
-    body{ font-size:17px; }
-    .wrap{ padding:0 20px; }
-    .hero{ padding:44px 0 40px; }
-    section{ padding:42px 0; }
-    .services > div{ grid-template-columns:1fr; gap:6px; }
-    .who{ grid-template-columns:1fr; gap:28px; }
-    .quote-row{ grid-template-columns:1fr; gap:30px; }
-    .who-aside{ display:grid; grid-template-columns:minmax(0,116px) minmax(0,1fr); align-items:start; }
-    .who-portrait{ aspect-ratio:4/5; height:100%; }
-    .who-aside-text{ padding:18px 18px 20px; }
-  }
-
-  @media (prefers-reduced-motion: reduce){
-    *{ transition-duration:0.01ms !important; animation-duration:0.01ms !important; }
-  }
-
-  @media (prefers-contrast: more){
-    :root{ --ink-soft:#2B3431; --rule:#9A9284; }
-  }
+:root{--paper:#FAF8F4;--warm:#F2EEE6;--ink:#1C2321;--soft:#4A5551;--pine:#0F4C3A;--deep:#0A3629;--gold:#F2B544;--sand:#F7DDA6}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:16px;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 18px/1.55 'Atkinson Hyperlegible Next','Atkinson Hyperlegible',system-ui,sans-serif}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}
+h1,h2,h3{line-height:1.15;letter-spacing:-.012em;text-wrap:balance}
+h2{font-size:clamp(30px,3.6vw,42px)}h3{font-size:22px}
+a{color:var(--pine);text-underline-offset:4px}
+a:focus-visible,summary:focus-visible{outline:3px solid #1C2321;outline-offset:3px;box-shadow:0 0 0 3px #fff}
+img,svg{display:block;max-width:100%}
+.in{max-width:1216px;margin:0 auto;padding-left:32px;padding-right:32px}
+section{padding:80px 0}
+.soft{color:var(--soft)}
+.b{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;border-radius:10px;background:var(--pine);color:#fff;font-weight:600;text-decoration:none}
+.b:hover{background:var(--deep)}
+.b2{background:#fff;color:var(--pine);box-shadow:inset 0 0 0 2px var(--pine)}.b2:hover{background:#E4EFE6}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:16px;z-index:9;background:#fff;padding:12px}
+.logo{font-weight:700;font-size:26px;letter-spacing:-.02em;color:var(--pine);text-decoration:none}.logo i{font-style:normal;color:#A96A08}
+.top{display:flex;align-items:center;gap:32px;padding-top:22px;padding-bottom:22px}
+.top nav{display:flex;gap:28px;margin-left:auto}.top nav a{color:var(--ink);text-decoration:none;font-size:17px;padding:10px 0}.top nav a:hover{text-decoration:underline}
+.top .b{min-height:46px;padding:0 20px}
+.menu{display:none}
+.ht{padding-top:48px;position:relative;z-index:1}.ht h1{font-size:clamp(36px,4.6vw,56px);max-width:15em}
+.ht p{font-size:clamp(18px,1.8vw,21px);margin:22px 0 30px;max-width:58ch}.bs{display:flex;gap:14px;flex-wrap:wrap}
+.sc{height:clamp(300px,33vw,520px);margin-top:-20px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:56px}.three h2{font-size:27px;margin-bottom:10px}.three a{display:inline-block;margin-top:14px;padding:8px 0;font-weight:600}
+.both{background:var(--sand)}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 72px}
+.both .big{font-size:20px;margin-top:16px}.two li+li{margin-top:26px}.two h3{margin-bottom:6px}
+.dark{background:var(--pine);color:#fff}.dark .lead{color:#DCE8E0;font-size:20px;margin-top:14px;max-width:60ch}
+.serv{margin-top:44px}.serv li{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:8px 40px;padding:24px 0;border-top:2px solid #3B7361}.serv p{color:#DCE8E0;max-width:62ch}
+.paid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px 72px;align-items:center}
+.num{font-size:clamp(110px,15vw,190px);line-height:.85;font-weight:700;letter-spacing:-.04em;color:var(--pine)}.num+h2{font-size:23px;line-height:1.35;letter-spacing:0;margin-top:18px;max-width:18em}
+.tick li,.two .tick li+li{margin:0}.tick li{padding:14px 0 14px 36px;position:relative}.tick li::before{content:"";position:absolute;left:3px;top:21px;width:16px;height:8px;border-left:3px solid #A96A08;border-bottom:3px solid #A96A08;transform:rotate(-45deg)}
+.warm{background:var(--warm)}
+.facts{display:grid;gap:8px;margin:20px 0 44px;font-weight:600}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 72px}.steps li{counter-increment:s;padding-left:70px;position:relative}.steps li::before{content:counter(s);position:absolute;left:0;top:-4px;width:48px;height:48px;border-radius:50%;background:var(--sand);color:var(--deep);font-weight:700;font-size:21px;display:grid;place-items:center}.steps h3{margin-bottom:8px}
+.emp h2+p{font-size:20px;margin:16px 0 26px}
+.who{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:72px;align-items:start}.who p{margin-top:18px;max-width:62ch}.who img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 22%;border-radius:14px}.who figcaption{margin-top:14px}.who figure{margin:0}
+.ask p{font-size:20px;margin:14px 0 26px;max-width:58ch}.ask .b{background:#fff;color:var(--pine)}.ask .b:hover{background:var(--sand)}.ask .note{font-size:17px;margin:22px 0 0;color:#DCE8E0}
+footer{padding:36px 0 48px;font-size:16px;background:var(--warm)}footer p{max-width:75ch;margin-top:10px}
+@media(max-width:900px){.top nav,.top .b{display:none}.menu{display:block;margin-left:auto;position:relative}.menu summary{list-style:none;cursor:pointer;min-height:46px;padding:0 20px;display:flex;align-items:center;border-radius:10px;box-shadow:inset 0 0 0 2px var(--pine);color:var(--pine);font-weight:600;background:#fff}.menu summary::-webkit-details-marker{display:none}.menu div{position:absolute;right:0;top:56px;z-index:5;background:#fff;border-radius:12px;box-shadow:0 8px 30px #0003;padding:10px;width:260px}.menu a{display:block;padding:13px 14px;color:var(--ink);text-decoration:none}}
+@media(max-width:760px){body{font-size:17px}.in{padding-left:20px;padding-right:20px}.top{padding-top:16px;padding-bottom:16px}section{padding:54px 0}.ht{padding-top:22px}.sc{margin-top:0}.three,.two,.serv li,.paid,.steps,.who{grid-template-columns:minmax(0,1fr)}.three{gap:36px}.serv{margin-top:28px}.who{gap:36px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-
-<header class="site">
-  <div class="wrap site-inner">
-    <a class="brand" href="#top">Gap<span>2</span>Gain</a>
-    <p class="brand-note">Pre-Employment Transition Services · New Jersey</p>
+<a class="skip" href="#main">Skip to the main content</a>
+<header id="top">
+  <div class="in top">
+    <a class="logo" href="#top" aria-label="Gap2Gain, top of page">Gap<i>2</i>Gain</a>
+    <nav aria-label="Main">
+        <a href="#students">Students and families</a>
+        <a href="#counselors">Counselors</a>
+        <a href="#employers">Employers</a>
+        <a href="#about">About us</a>
+    </nav>
+    <a class="b b2" href="#contact">Contact us</a>
+    <details class="menu"><summary>Menu</summary><div>
+        <a href="#students">Students and families</a>
+        <a href="#counselors">Counselors</a>
+        <a href="#employers">Employers</a>
+        <a href="#about">About us</a>
+        <a href="#contact">Contact us</a>
+    </div></details>
   </div>
 </header>
-
-<main id="top">
-
+<main id="main">
   <div class="hero">
-    <div class="wrap">
-      <h1>Getting neurodivergent students ready for what comes after high school.</h1>
-      <p class="lede">Gap2Gain delivers all five required Pre-Employment Transition Services to students across New Jersey — job exploration, work-based learning, postsecondary counseling, workplace readiness, and self-advocacy.</p>
-      <ul class="credentials">
-        <li>
-          <strong>An approved DVRS vendor in all 21 New Jersey counties</strong>
-          <span>Statewide approval, rather than a single region.</span>
-        </li>
-        <li>
-          <strong>Awarded the Paid Work-Based Learning Experience grant</strong>
-          <span>One of a limited number of vendors selected to deliver it.</span>
-        </li>
-        <li>
-          <strong>No cost to students, families, or schools</strong>
-          <span>All services are funded through DVRS.</span>
-        </li>
-      </ul>
+    <div class="in ht">
+      <h1>Neurodivergent students have strengths that workplaces need.</h1>
+      <p>We help New Jersey students find work that fits them, and we support the employers who bring them in. There is no cost to students, families or schools.</p>
+      <div class="bs"><a class="b" href="#students">See what students do</a><a class="b b2" href="#counselors">Refer a student</a></div>
     </div>
+    <div class="sc"><svg viewBox="0 0 1280 420" preserveAspectRatio="xMidYMax slice" width="100%" height="100%" role="img" aria-label="A footbridge joining two green hills, with one person walking across">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FAF8F4"/><stop offset="1" stop-color="#F7DDA6"/></linearGradient><linearGradient id="wat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A9CFC6"/><stop offset="1" stop-color="#5E9E93"/></linearGradient></defs>
+<rect width="1280" height="420" fill="url(#sky)"/><g transform="translate(0 0)">
+<circle cx="905" cy="150" r="62" fill="#F2B544"/>
+<path d="M0 250C180 150 330 210 520 190S860 120 1280 200V420H0z" fill="#C9D9B8"/>
+<path d="M0 290C240 210 420 280 640 250S1040 190 1280 255V420H0z" fill="#8FB394"/>
+<path d="M360 420C430 350 820 350 930 420z" fill="url(#wat)"/><path d="M420 330H870V420H420z" fill="url(#wat)"/>
+<path d="M0 262C150 236 300 250 400 268C440 276 452 300 446 340L470 420H0z" fill="#0F4C3A"/>
+<path d="M300 256C340 260 372 262 400 268C440 276 452 300 446 340L470 420H410C400 350 380 290 300 256z" fill="#0A3629"/>
+<path d="M1280 240C1130 226 980 250 880 268C842 276 830 300 838 345L816 420H1280z" fill="#17634B"/>
+<path d="M960 254C925 260 900 264 880 268C842 276 830 300 838 345L816 420H868C876 350 890 290 960 254z" fill="#0F4C3A"/>
+<path d="M404 272Q640 214 882 272" fill="none" stroke="#C98416" stroke-width="15" stroke-linecap="round"/>
+<path d="M404 232Q640 174 882 232" fill="none" stroke="#9A5F0B" stroke-width="5"/>
+<path d="M404 232V276" stroke="#9A5F0B" stroke-width="5"/><path d="M451.8 221.56V265.56" stroke="#9A5F0B" stroke-width="5"/><path d="M499.6 213.44V257.44" stroke="#9A5F0B" stroke-width="5"/><path d="M547.4 207.64V251.64" stroke="#9A5F0B" stroke-width="5"/><path d="M595.2 204.16V248.16" stroke="#9A5F0B" stroke-width="5"/><path d="M643 203V247" stroke="#9A5F0B" stroke-width="5"/><path d="M690.8 204.16V248.16" stroke="#9A5F0B" stroke-width="5"/><path d="M738.5999999999999 207.64V251.64" stroke="#9A5F0B" stroke-width="5"/><path d="M786.4000000000001 213.44V257.44" stroke="#9A5F0B" stroke-width="5"/><path d="M834.2 221.56V265.56" stroke="#9A5F0B" stroke-width="5"/><path d="M882 232V276" stroke="#9A5F0B" stroke-width="5"/>
+<g><circle cx="600" cy="170" r="12" fill="#6B3F22"/><path d="M588 186Q600 178 612 186L615 216H586z" fill="#C4432B"/><path d="M594 214L588 243M607 214L616 242" stroke="#1C2321" stroke-width="8" stroke-linecap="round"/><path d="M588 188L580 210" stroke="#C4432B" stroke-width="7" stroke-linecap="round"/><rect x="576" y="186" width="13" height="23" rx="5" fill="#1C2321"/></g>
+<g transform="translate(70 262) scale(1.25)"><path d="M0 8V-30" stroke="#5A3A1E" stroke-width="8"/><path d="M0-112C34-80 36-22 0-18C-36-22-34-80 0-112z" fill="#3C8062"/><path d="M0-112C34-80 36-22 0-18z" fill="#2C6A4F"/></g><g transform="translate(150 250) scale(0.9)"><path d="M0 8V-30" stroke="#5A3A1E" stroke-width="8"/><path d="M0-112C34-80 36-22 0-18C-36-22-34-80 0-112z" fill="#3C8062"/><path d="M0-112C34-80 36-22 0-18z" fill="#2C6A4F"/></g><g transform="translate(232 252) scale(1.1)"><path d="M0 8V-30" stroke="#5A3A1E" stroke-width="8"/><path d="M0-112C34-80 36-22 0-18C-36-22-34-80 0-112z" fill="#3C8062"/><path d="M0-112C34-80 36-22 0-18z" fill="#2C6A4F"/></g><g transform="translate(1050 242) scale(1)"><path d="M0 8V-30" stroke="#5A3A1E" stroke-width="8"/><path d="M0-112C34-80 36-22 0-18C-36-22-34-80 0-112z" fill="#3C8062"/><path d="M0-112C34-80 36-22 0-18z" fill="#2C6A4F"/></g><g transform="translate(1130 236) scale(1.35)"><path d="M0 8V-30" stroke="#5A3A1E" stroke-width="8"/><path d="M0-112C34-80 36-22 0-18C-36-22-34-80 0-112z" fill="#3C8062"/><path d="M0-112C34-80 36-22 0-18z" fill="#2C6A4F"/></g><g transform="translate(1215 238) scale(1)"><path d="M0 8V-30" stroke="#5A3A1E" stroke-width="8"/><path d="M0-112C34-80 36-22 0-18C-36-22-34-80 0-112z" fill="#3C8062"/><path d="M0-112C34-80 36-22 0-18z" fill="#2C6A4F"/></g>
+</g></svg></div>
   </div>
 
-  <section>
-    <div class="wrap">
-      <h2>The five required services, all in one place</h2>
-      <p class="section-intro">Students can receive any or all of them. Services are available individually or in groups, in school, after school, or in the community, and are coordinated with the district so nothing is duplicated.</p>
-      <dl class="services">
-        <div>
-          <dt>Job exploration counseling</dt>
-          <dd>Interest inventories, labor market information, and structured conversations that help a student work out which career pathways actually fit them — and what those jobs ask for.</dd>
-        </div>
-        <div>
-          <dt>Work-based learning</dt>
-          <dd>Job shadowing, workplace tours, informational interviews, volunteering, and paid and unpaid internships with real employers. Experience in a workplace, not a simulation of one.</dd>
-        </div>
-        <div>
-          <dt>Postsecondary counseling</dt>
-          <dd>College and training programs, admissions and FAFSA, and — the part most often missed — how disability services differ once a student leaves high school, and how to ask for them.</dd>
-        </div>
-        <div>
-          <dt>Workplace readiness training</dt>
-          <dd>Executive function, time management, communication with supervisors and co-workers, financial literacy, and independent travel. Practised through role play and real settings rather than lectured.</dd>
-        </div>
-        <div>
-          <dt>Instruction in self-advocacy</dt>
-          <dd>Understanding your own strengths and support needs, knowing your rights, disclosing on your own terms, and asking for accommodations. Includes peer mentoring from neurodivergent adults in competitive employment.</dd>
-        </div>
-      </dl>
-    </div>
-  </section>
+  <section aria-label="Who we work with"><div class="in three">
+    <div><h2>Students and families</h2><p class="soft">Start with what you’re good at and what you like. Try it at a real workplace, then choose what comes next.</p><a href="#students">See what students do</a></div>
+    <div><h2>Counselors</h2><p class="soft">We start from each student’s strengths, and we report to you every month.</p><a href="#counselors">How to refer a student</a></div>
+    <div><h2>Employers</h2><p class="soft">Bring a new point of view to your team, with our support on site.</p><a href="#employers">How hosting works</a></div>
+  </div></section>
 
-  <section class="grant">
-    <div class="wrap">
-      <h2>New: paid work experience, funded by the state</h2>
-      <p class="section-intro">Students complete intensive preparation workshops, then move into a real internship or job.</p>
-      <p class="hours">150</p>
-      <p class="hours-label">hours of paid work experience per student, at no cost to the employer or the family.</p>
-      <ul>
-        <li>Students are paid at or above minimum wage for genuine work, in an integrated competitive setting.</li>
-        <li>Placements are matched to the career pathway the student has been exploring, not to whatever happens to be available.</li>
-        <li>We handle employer recruitment, the employer-of-record paperwork, and on-site support.</li>
-        <li>Families get a plain explanation of how earnings interact with SSI before anyone signs anything.</li>
-      </ul>
-    </div>
-  </section>
+  <section class="both"><div class="in two">
+    <div><h2>The gap is not in the student.</h2><p class="big">Talented people are often passed over because interviews and workplaces were built for one kind of mind. So we work on both sides.</p></div>
+    <ul>
+      <li><h3>With students</h3><p>We build on what each person does well, and practice asking for what helps.</p></li>
+      <li><h3>With employers</h3><p>We match a student to real work, handle the paperwork, and give support on site.</p></li>
+    </ul>
+  </div></section>
 
-  <section>
-    <div class="wrap">
-      <h2>How to refer a student</h2>
-      <p class="section-intro">Referrals come through DVRS. If you are a counselor, you already have everything you need to start.</p>
-      <ol class="steps">
-        <li>
-          <h3>Confirm the student is eligible or potentially eligible</h3>
-          <p>Students aged 14–21 enrolled in a recognized education program who have an IEP, a 504 plan, or medically documented disability. A student does not need to have applied for full VR services to receive Pre-ETS.</p>
-        </li>
-        <li>
-          <h3>Complete the Pre-ETS referral and confirm the Participant ID</h3>
-          <p>DVRS generates a Participant ID when the case is opened. We need it before delivering any service, and it can be obtained through the VRC or the Program Planning and Development Specialist.</p>
-        </li>
-        <li>
-          <h3>Tell us what the student needs</h3>
-          <p>Email us with the services you have in mind. We will schedule an intake conversation with the student and family, and confirm the plan with you before anything begins.</p>
-        </li>
-        <li>
-          <h3>We report, every month</h3>
-          <p>You receive the monthly service report with the activity checklist, session goals, accommodations used, progress, and recommended next steps.</p>
-        </li>
-      </ol>
-    </div>
-  </section>
+  <section class="dark" id="students"><div class="in">
+    <h2>What students do with us</h2>
+    <p class="lead">Choose one or all five. Meet one to one or in a group, in school, after school or in the community.</p>
+    <ul class="serv">
+      <li><h3>Explore jobs</h3><p>Interest inventories, job market facts and real conversations that help a student work out which careers fit, and what those jobs ask for.</p></li>
+      <li><h3>Try real work</h3><p>Job shadowing, workplace tours, informational interviews, volunteering, and paid and unpaid internships with real employers.</p></li>
+      <li><h3>Plan college or training</h3><p>Programs, admissions and financial aid. Also how disability services change after high school, and how to ask for them.</p></li>
+      <li><h3>Get ready for work</h3><p>Time, money, travel, and talking with supervisors and co-workers. Practiced in role play and real settings, not lectures.</p></li>
+      <li><h3>Speak up for yourself</h3><p>Know your strengths and your rights. Decide what to share, and ask for what helps. Includes mentoring from neurodivergent adults who have jobs.</p></li>
+    </ul>
+  </div></section>
 
-  <section>
-    <div class="wrap">
-      <h2>What families and counselors say</h2>
-      <figure class="quote">
-        <p class="quote-setup">After we took part in her son&rsquo;s IEP meeting, a Gap2Gain parent wrote:</p>
-        <blockquote>
-          <p>&ldquo;One professional immediately followed Dr. Dunne, drawn to her inspiring example. Another eagerly shared your organization&rsquo;s contact information, eager for more students to benefit from your work through DVRS.</p>
-          <p>What resonated most was how everyone saw your genuine connection to our son &mdash; not just as a student, but as a whole human being. Your deep understanding and compassionate approach touched all profoundly.&rdquo;</p>
-        </blockquote>
-        <figcaption>Nikki G., parent of a Gap2Gain student</figcaption>
-      </figure>
-      <div class="quote-row">
-        <figure class="quote-small">
-          <blockquote><p>&ldquo;You&rsquo;ve taken him through every step of the way, and now to see this internship opportunity at a design studio is perfect for him. We can&rsquo;t thank you enough.&rdquo;</p></blockquote>
-          <figcaption>Laura B., parent of a Gap2Gain student</figcaption>
-        </figure>
-        <figure class="quote-small">
-          <blockquote><p>&ldquo;We&rsquo;ve been through several vendors over the last couple of years, and this is truly the first time when I can tell &mdash; and he can tell! &mdash; that this time is different. That we&rsquo;re finally on track.&rdquo;</p></blockquote>
-          <figcaption>Yosenia Z., parent of a Gap2Gain student</figcaption>
-        </figure>
-      </div>
-      <figure class="quote-kicker">
-        <blockquote><p>&ldquo;Keep it up. I love what you guys do!&rdquo;</p></blockquote>
-        <figcaption>Jennifer S., DVRS Pre-ETS counselor</figcaption>
-      </figure>
-    </div>
-  </section>
+  <section><div class="in paid">
+    <div><p class="num">150</p><h2>hours of paid work experience for each student in our paid program</h2></div>
+    <ul class="tick">
+      <li>Students prepare in workshops, then move into a real internship or job.</li>
+      <li>They earn minimum wage or more, working alongside everyone else.</li>
+      <li>The job matches the career the student has been exploring, not whatever happens to be open.</li>
+      <li>Families get a plain explanation of how earnings affect SSI before anyone signs anything.</li>
+    </ul>
+  </div></section>
 
-  <section>
-    <div class="wrap">
-      <h2>Who runs Gap2Gain</h2>
-      <div class="who">
-        <div class="col">
-          <p>Gap2Gain has worked with well over a hundred New Jersey students in the past two years, placing students in internships and paid roles across a range of career pathways.</p>
-          <p>Our approach is neuro-affirming and strength-based. We start from what a student is good at and interested in, rather than from what they struggle with, and we build the supports around that. Every service is delivered by people who work with neurodivergent students full time.</p>
-          <p>Our founder and CEO discovered her own commitment to this work through an unconventional path. She started at a community college, and went on to become the first community college graduate ever to be named a Rhodes Scholar — which is a large part of why she believes talent is routinely overlooked rather than absent.</p>
-          <p>Gap2Gain is the DVRS transition practice of NODI — Neurodiversity + Opportunity Drives Innovation.</p>
-        </div>
-        <div class="who-aside">
-          <img class="who-portrait" src="maureen-dunne.png"
-               alt="Dr. Maureen Dunne, founder and CEO of Gap2Gain"
-               width="640" height="800" loading="lazy" decoding="async">
-          <div class="who-aside-text">
-            <h3>Dr. Maureen Dunne</h3>
-            <p>Founder and CEO. Oxford-trained cognitive scientist, author of <em>The Neurodiversity Edge</em>, and a neurodivergent person herself. She has worked with neurodivergent students for over 25 years.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+  <section class="warm" id="counselors"><div class="in">
+    <h2>How to refer a student</h2>
+    <ul class="facts">
+      <li>An approved DVRS vendor in all 21 New Jersey counties</li>
+      <li>Awarded the Paid Work-Based Learning Experience grant</li>
+    </ul>
+    <ol class="steps">
+      <li><h3>Check that the student can take part</h3><p class="soft">Students are 14 to 21, in a recognized education program, and have an IEP, a 504 plan or a medically documented disability. They do not need to have applied for full vocational rehabilitation services.</p></li>
+      <li><h3>Complete the referral and confirm the Participant ID</h3><p class="soft">DVRS creates the Participant ID when the case is opened. We need it before any service begins. The student’s vocational rehabilitation counselor or the Program Planning and Development Specialist can provide it.</p></li>
+      <li><h3>Tell us which services you have in mind</h3><p class="soft">We meet the student and family, and confirm the plan with you before anything begins.</p></li>
+      <li><h3>Get a report every month</h3><p class="soft">It covers activities, session goals, accommodations used, progress and suggested next steps.</p></li>
+    </ol>
+    <p class="soft" style="margin-top:36px">DVRS is the New Jersey Division of Vocational Rehabilitation Services.</p>
+  </div></section>
 
-  <section>
-    <div class="wrap">
-      <h2>Start a referral or ask a question</h2>
-      <div class="contact-card">
-        <p class="email"><a href="mailto:contact@gap2gain.com">contact@gap2gain.com</a></p>
-        <p>Tell us the student&rsquo;s situation and which services you have in mind, and we will take it from there. If it is easier to talk it through, say so and we will find a time.</p>
-      </div>
-    </div>
-  </section>
+  <section id="employers"><div class="in two emp">
+    <div><h2>Host a student at your workplace</h2><p>A student works with your team for 150 paid hours, at no cost to you.</p><a class="b" href="mailto:contact@gap2gain.com?subject=Hosting%20a%20student">Email us about hosting</a></div>
+    <ul class="tick">
+      <li>We match you with a student who wants to explore your kind of work.</li>
+      <li>We handle the employer-of-record paperwork.</li>
+      <li>We give support at your site.</li>
+    </ul>
+  </div></section>
 
+  <section class="warm" id="about"><div class="in who">
+    <div><h2>Talent is routinely overlooked, not absent.</h2>
+      <p>Our founder, Dr. Maureen Dunne, started at a community college and became the first community college graduate ever named a Rhodes Scholar. It is a large part of why we look for what others miss.</p>
+      <p>Dr. Dunne is a neurodivergent person, an Oxford-trained cognitive scientist and the author of <cite>The Neurodiversity Edge</cite>, with over 25 years of work with neurodivergent students.</p>
+      <p>In the past two years we have worked with well over a hundred New Jersey students. Our team works with neurodivergent students full time.</p>
+      <p>Gap2Gain is the DVRS transition practice of NODI: Neurodiversity + Opportunity Drives Innovation.</p></div>
+    <figure><img src="maureen-dunne-web.webp" alt="Dr. Maureen Dunne" width="720" height="900" loading="lazy"><figcaption><strong>Dr. Maureen Dunne</strong><br>Founder and CEO</figcaption></figure>
+  </div></section>
+
+  <section class="dark ask" id="contact"><div class="in">
+    <h2>Ask a question or start a referral</h2>
+    <p>Tell us which services you have in mind. If you’d rather talk, say so and we’ll find a time.</p>
+    <a class="b" href="mailto:contact@gap2gain.com">Email contact@gap2gain.com</a>
+    <p class="note">Please don’t include a student’s name, medical or disability details in your first email.</p>
+  </div></section>
 </main>
-
-<footer class="site">
-  <div class="wrap">
-    <p>Gap2Gain provides Pre-Employment Transition Services under contract with the New Jersey Division of Vocational Rehabilitation Services.</p>
-    <p>Serving all neurotypes — autism, ADHD, dyslexia, and others — throughout New Jersey.</p>
-  </div>
-</footer>
-
+<footer><div class="in">
+  <a class="logo" href="#top">Gap<i>2</i>Gain</a>
+  <p>Gap2Gain provides Pre-Employment Transition Services under contract with the New Jersey Division of Vocational Rehabilitation Services.</p>
+  <p>Serving all neurotypes, including autism, ADHD and dyslexia, throughout New Jersey.</p>
+</div></footer>
+<script>
+document.querySelectorAll('.menu a').forEach(function(a){a.addEventListener('click',function(){a.closest('details').open=false})});
+</script>
 </body>
 </html>
